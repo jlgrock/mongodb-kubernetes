@@ -14,6 +14,7 @@ type MultiplePersistenceConfig struct {
 type PersistenceConfig struct {
 	Storage      string  `json:"storage,omitempty"`
 	StorageClass *string `json:"storageClass,omitempty"`
+	VolumeAttributesClassName *string `json:"volumeAttributesClassName,omitempty"`
 
 	// +kubebuilder:pruning:PreserveUnknownFields
 	LabelSelector *LabelSelectorWrapper `json:"labelSelector,omitempty"`

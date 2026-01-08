@@ -56,6 +56,13 @@ func WithStorageClassName(storageClassName string) Modification {
 	}
 }
 
+// WithVolumeAttributesClassName sets the PersistentVolumeClaim's volume attributes class name
+func WithVolumeAttributesClassName(volumeAttributesClassName string) Modification {
+	return func(claim *corev1.PersistentVolumeClaim) {
+		claim.Spec.VolumeAttributesClassName = &volumeAttributesClassName
+	}
+}
+
 // WithLabels sets the PersistentVolumeClaim's labels
 func WithLabels(labels map[string]string) Modification {
 	return func(claim *corev1.PersistentVolumeClaim) {

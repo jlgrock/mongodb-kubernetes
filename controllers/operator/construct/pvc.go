@@ -15,12 +15,16 @@ import (
 func PvcFunc(name string, config *common.PersistenceConfig, defaultConfig common.PersistenceConfig, labels map[string]string) persistentvolumeclaim.Modification {
 	selectorFunc := persistentvolumeclaim.NOOP()
 	storageClassNameFunc := persistentvolumeclaim.NOOP()
+	volumeAttributesClassNameFunc := persistentvolumeclaim.NOOP()
 	if config != nil {
 		if config.LabelSelector != nil {
 			selectorFunc = persistentvolumeclaim.WithLabelSelector(&config.LabelSelector.LabelSelector)
 		}
 		if config.StorageClass != nil {
 			storageClassNameFunc = persistentvolumeclaim.WithStorageClassName(*config.StorageClass)
+		}
+		if config.VolumeAttributesClassName != nil {
+			volumeAttributesClassNameFunc = persistentvolumeclaim.WithVolumeAttributesClassName(*config.VolumeAttributesClassName)
 		}
 	}
 	return persistentvolumeclaim.Apply(
@@ -30,6 +34,7 @@ func PvcFunc(name string, config *common.PersistenceConfig, defaultConfig common
 		persistentvolumeclaim.WithLabels(labels),
 		selectorFunc,
 		storageClassNameFunc,
+		volumeAttributesClassNameFunc,
 	)
 }
 
